@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>باشگاه والیبال زرین تام</title>
+  <style>
+    :root{
+      --bg:#0b0f16;
+      --panel:#111827;
+      --panel2:#0f172a;
+      --text:#f8fafc;
+      --muted:#cbd5e1;
+      --accent:#d4af37;
+      --accent2:#8b6b12;
+      --border:rgba(212,175,55,.22);
+      --danger:#ef4444;
+      --ok:#22c55e;
+      --shadow:0 18px 50px rgba(0,0,0,.35);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:tahoma,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        linear-gradient(180deg, rgba(7,10,17,.82), rgba(7,10,17,.92)),
+        var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      background-size:cover;
+      background-position:center center;
+      background-attachment:fixed;
+    }
+    a{color:inherit}
+    .wrap{max-width:1280px;margin:0 auto;padding:16px}
+    .topbar{
+      position:sticky;top:0;z-index:60;
+      backdrop-filter: blur(10px);
+      background:rgba(5,8,13,.72);
+      border-bottom:1px solid var(--border);
+    }
+    .topbar .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .brand img{
+      width:48px;height:48px;object-fit:cover;border-radius:14px;
+      border:1px solid var(--border);background:#000;
+    }
+    .brand .title{line-height:1.2}
+    .brand h1{margin:0;font-size:1.05rem}
+    .brand p{margin:3px 0 0;color:var(--muted);font-size:.88rem}
+    .nav{
+      display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    }
+    .nav button,.btn{
+      border:0;
+      background:linear-gradient(180deg,#f1d06f,var(--accent));
+      color:#131313;
+      font-weight:700;
+      padding:10px 14px;
+      border-radius:14px;
+      cursor:pointer;
+      box-shadow:0 10px 24px rgba(212,175,55,.16);
+      transition:.2s transform,.2s opacity,.2s box-shadow;
+    }
+    .btn.secondary,.nav button.secondary{
+      background:#1f2937;color:var(--text);box-shadow:none;border:1px solid var(--border)
+    }
+    .btn.danger{background:linear-gradient(180deg,#f87171,#ef4444);color:white}
+    .btn.ok{background:linear-gradient(180deg,#6ee7b7,#22c55e);color:#05210f}
+    .nav button:hover,.btn:hover{transform:translateY(-1px)}
+    .hero{
+      border-bottom:1px solid var(--border);
+      background:
+        linear-gradient(135deg, rgba(0,0,0,.2), rgba(0,0,0,.55)),
+        radial-gradient(circle at 20% 20%, rgba(212,175,55,.16), transparent 35%),
+        rgba(17,24,39,.35);
+    }
+    .hero-grid{
+      display:grid;gap:18px;
+      grid-template-columns:1.2fr .8fr;
+      align-items:stretch;
+      padding:28px 16px 18px;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(17,24,39,.88), rgba(15,23,42,.92));
+      border:1px solid var(--border);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .hero-main{
+      position:relative;
+      min-height:380px;
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      isolation:isolate;
+    }
+    .hero-main::before{
+      content:"";
+      position:absolute;inset:0;
+      background:var(--hero-bg, linear-gradient(135deg, rgba(212,175,55,.18), rgba(0,0,0,.3)));
+      background-size:cover;
+      background-position:center;
+      opacity:.45;
+      z-index:-1;
+      filter:saturate(1.1) contrast(1.04);
+    }
+    .hero-main::after{
+      content:"";
+      position:absolute;inset:0;
+      background:linear-gradient(180deg, rgba(7,10,17,.15), rgba(7,10,17,.88));
+      z-index:-1;
+    }
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      background:rgba(0,0,0,.28);
+      border:1px solid var(--border);
+      color:#f8e7a1;
+      width:max-content;
+    }
+    .hero h2{
+      margin:16px 0 10px;
+      font-size:clamp(1.8rem, 3vw, 3.6rem);
+      line-height:1.15;
+    }
+    .hero p{margin:0;color:#e5e7eb;max-width:760px;font-size:1rem;line-height:1.9}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .stats{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+      margin-top:16px;
+    }
+    .stat{
+      background:rgba(10,15,24,.72);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:14px;
+      text-align:center;
+    }
+    .stat b{display:block;font-size:1.2rem;color:#fff;margin-bottom:4px}
+    .stat span{color:var(--muted);font-size:.9rem}
+    .slider{
+      height:100%;
+      display:flex;flex-direction:column;
+    }
+    .slider-view{
+      position:relative;
+      min-height:220px;
+      flex:1;
+      overflow:hidden;
+      border-radius:28px 28px 0 0;
+      background:#02040a;
+      border-bottom:1px solid var(--border);
+    }
+    .slider-view img{
+      width:100%;height:100%;object-fit:cover;display:block;
+    }
+    .slider-empty{
+      height:100%;
+      display:grid;place-items:center;
+      color:var(--muted);
+      padding:28px;
+      text-align:center;
+    }
+    .slider-controls{
+      display:flex;justify-content:space-between;align-items:center;
+      gap:10px;padding:12px 14px;background:rgba(6,10,16,.82);
+      border-radius:0 0 28px 28px;
+    }
+    .slider-controls .mini{
+      display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+    .dots{display:flex;gap:6px;align-items:center}
+    .dot{width:9px;height:9px;border-radius:999px;background:#334155}
+    .dot.active{background:var(--accent)}
+    .section{padding:18px 0}
+    .section h3{
+      margin:0 0 12px;
+      font-size:1.2rem;
+    }
+    .sub{color:var(--muted);font-size:.92rem;line-height:1.8;margin-bottom:12px}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:14px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(17,24,39,.94), rgba(15,23,42,.94));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card.pad{padding:16px}
+    .col-12{grid-column:span 12}
+    .col-8{grid-column:span 8}
+    .col-6{grid-column:span 6}
+    .col-4{grid-column:span 4}
+    .col-3{grid-column:span 3}
+    .tag{
+      display:inline-flex;align-items:center;gap:6px;
+      font-size:.82rem;color:#fde68a;
+      background:rgba(212,175,55,.12);
+      border:1px solid rgba(212,175,55,.18);
+      padding:6px 10px;border-radius:999px;
+      margin-bottom:10px;
+    }
+    .media{
+      width:100%;height:220px;background:#0b1220;
+      object-fit:cover;display:block;border-bottom:1px solid var(--border);
+    }
+    .content{padding:14px}
+    .content h4{margin:0 0 8px;font-size:1.05rem}
+    .content p{margin:0;color:var(--muted);line-height:1.85;font-size:.95rem}
+    .meta{margin-top:10px;color:#cbd5e1;font-size:.88rem;display:flex;flex-wrap:wrap;gap:12px}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    input,textarea,select{
+      width:100%;
+      border:1px solid #334155;
+      background:#0b1220;
+      color:var(--text);
+      border-radius:14px;
+      padding:11px 12px;
+      outline:none;
+    }
+    textarea{min-height:110px;resize:vertical}
+    .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .form-grid .full{grid-column:1/-1}
+    .muted{color:var(--muted)}
+    .list{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+      gap:14px;
+    }
+    .toolbar{
+      display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px
+    }
+    .toolbar .left,.toolbar .right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .auth-wrap{
+      display:grid;place-items:center;
+      padding:22px 0 8px;
+    }
+    .auth{
+      max-width:560px;width:100%;
+    }
+    .auth h3{margin-top:0}
+    .auth .note{color:var(--muted);font-size:.92rem;line-height:1.8;margin:8px 0 0}
+    .admin{
+      display:none;
+      padding-top:8px;
+    }
+    .admin.active{display:block}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 11px;border-radius:999px;
+      background:rgba(34,197,94,.12);
+      border:1px solid rgba(34,197,94,.25);
+      color:#b7f7cf;font-size:.86rem;
+    }
+    .pill.off{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.22);color:#fecaca}
+    .split{
+      display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    }
+    .section-title{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .small{font-size:.86rem;color:var(--muted)}
+    .dropzone{
+      border:1px dashed rgba(212,175,55,.35);
+      background:rgba(212,175,55,.06);
+      border-radius:18px;
+      padding:14px;
+    }
+    .preview{
+      width:100%;height:140px;object-fit:cover;border-radius:16px;
+      border:1px solid var(--border);background:#09101c;
+    }
+    .footer{
+      border-top:1px solid var(--border);
+      margin-top:26px;
+      padding:20px 0 36px;
+      color:var(--muted);
+      text-align:center;
+      font-size:.92rem;
+    }
+    .sticky-tools{
+      position:fixed;bottom:16px;left:16px;z-index:70;
+      display:flex;flex-direction:column;gap:10px;
+    }
+    .fab{
+      width:48px;height:48px;border-radius:16px;border:0;cursor:pointer;
+      background:linear-gradient(180deg,#f1d06f,var(--accent));
+      color:#111;font-weight:900;box-shadow:var(--shadow);
+    }
+    @media (max-width: 980px){
+      .hero-grid,.split,.form-grid{grid-template-columns:1fr}
+      .col-8,.col-6,.col-4,.col-3{grid-column:span 12}
+      .hero-main{min-height:320px}
+    }
+    @media (max-width: 640px){
+      .topbar .wrap{justify-content:center}
+      .brand{width:100%;justify-content:center}
+      .nav{justify-content:center}
+      .hero h2{font-size:1.7rem}
+      .stats{grid-template-columns:1fr}
+      .sticky-tools{left:10px;bottom:10px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <img id="logoPreview" alt="لوگو" src="" style="display:none">
+        <div class="title">
+          <h1>باشگاه والیبال زرین تام</h1>
+          <p>قدرت • نظم • قهرمانی</p>
+        </div>
+      </div>
+      <div class="nav">
+        <button class="secondary" onclick="scrollToId('homeSection')">خانه</button>
+        <button class="secondary" onclick="scrollToId('teamSection')">تیم</button>
+        <button class="secondary" onclick="scrollToId('playersSection')">بازیکنان</button>
+        <button class="secondary" onclick="scrollToId('matchesSection')">مسابقات</button>
+        <button class="secondary" onclick="scrollToId('newsSection')">اخبار</button>
+        <button class="secondary" onclick="scrollToId('gallerySection')">گالری</button>
+        <button onclick="toggleAdminEntry()">ورود مدیر</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero" id="homeSection">
+    <div class="wrap hero-grid">
+      <div class="hero-card hero-main" id="homeHero">
+        <div>
+          <div class="hero-badge">🏐 باشگاه والیبال زرین تام</div>
+          <h2 id="homeTitle">به خانه قهرمانان زرین تام خوش آمدید</h2>
+          <p id="homeSubtitle">اینجا می‌توانی همه بخش‌های سایت را از پنل مدیر تغییر بدهی: اسلایدر، تیم، بازیکنان، مسابقات، اخبار، گالری، لوگو و پس‌زمینه.</p>
+          <div class="hero-actions">
+            <button class="btn" onclick="scrollToId('adminSection')">مدیریت محتوا</button>
+            <button class="btn secondary" onclick="scrollToId('gallerySection')">دیدن گالری</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="countPlayers">0</b><span>بازیکنان</span></div>
+          <div class="stat"><b id="countNews">0</b><span>اخبار</span></div>
+          <div class="stat"><b id="countPhotos">0</b><span>تصاویر</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card slider">
+        <div class="slider-view" id="sliderView">
+          <div class="slider-empty">فعلاً تصویری برای اسلایدر ثبت نشده است</div>
+        </div>
+        <div class="slider-controls">
+          <div class="mini">
+            <span class="pill" id="slideCounter">0 / 0</span>
+          </div>
+          <div class="dots" id="sliderDots"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="section" id="teamSection">
+      <div class="section-title">
+        <h3>👥 تیم</h3>
+        <span class="small">عکس تیم و توضیحات کامل از پنل مدیر قابل تغییر است</span>
+      </div>
+      <div class="grid">
+        <div class="card col-5 col-12">
+          <img id="teamImage" class="media" alt="عکس تیم" style="display:none">
+          <div class="content">
+            <span class="tag">معرفی تیم</span>
+            <h4 id="teamTitle">کادر و هویت باشگاه</h4>
+            <p id="teamDescription">این بخش برای معرفی باشگاه، تاریخچه، اهداف و توضیحات تیم استفاده می‌شود.</p>
+          </div>
+        </div>
+        <div class="card pad col-7 col-12">
+          <span class="tag">خلاصه مدیریتی</span>
+          <p class="muted" id="teamSummary">در نسخه مدیریتی، مدیر می‌تواند عکس تیم را عوض کند، حذف کند و متن این بخش را به‌صورت کامل ویرایش کند.</p>
+          <div class="meta">
+            <span>• تغییر عکس تیم</span>
+            <span>• حذف عکس تیم</span>
+            <span>• تغییر توضیحات تیم</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="playersSection">
+      <div class="section-title">
+        <h3>🏐 بازیکنان</h3>
+        <span class="small">افزودن، ویرایش، حذف و تعویض عکس برای هر بازیکن</span>
+      </div>
+      <div class="list" id="playersList"></div>
+    </section>
+
+    <section class="section" id="matchesSection">
+      <div class="section-title">
+        <h3>🏆 مسابقات</h3>
+        <span class="small">نتیجه، پوستر، تاریخ و توضیحات هر مسابقه</span>
+      </div>
+      <div class="list" id="matchesList"></div>
+    </section>
+
+    <section class="section" id="newsSection">
+      <div class="section-title">
+        <h3>📰 اخبار</h3>
+        <span class="small">خبر، تصویر، ویرایش متن و حذف</span>
+      </div>
+      <div class="list" id="newsList"></div>
+    </section>
+
+    <section class="section" id="gallerySection">
+      <div class="section-title">
+        <h3>🖼 گالری</h3>
+        <span class="small">آپلود نامحدود، حذف تکی و حذف دسته‌ای</span>
+      </div>
+      <div class="toolbar">
+        <div class="left">
+          <button class="btn secondary" onclick="selectAllGallery(true)">انتخاب همه</button>
+          <button class="btn secondary" onclick="selectAllGallery(false)">لغو انتخاب</button>
+          <button class="btn danger" onclick="deleteSelectedGallery()">حذف انتخابی</button>
+        </div>
+        <div class="right small" id="galleryCount">0 تصویر</div>
+      </div>
+      <div class="list" id="galleryList"></div>
+    </section>
+
+    <section class="section" id="adminSection">
+      <div class="section-title">
+        <h3>⚙️ پنل مدیریت</h3>
+        <span class="pill off" id="authState">خارج از پنل</span>
+      </div>
+
+      <div class="auth-wrap" id="authBox">
+        <div class="card pad auth">
+          <h3>ورود مدیر</h3>
+          <div class="split">
+            <div>
+              <label class="small">نام کاربری</label>
+              <input id="loginUser" autocomplete="username" placeholder="نام کاربری مدیر">
+            </div>
+            <div>
+              <label class="small">رمز عبور</label>
+              <input id="loginPass" type="password" autocomplete="current-password" placeholder="رمز عبور">
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="login()">ورود</button>
+          </div>
+          <p class="note">بعد از ورود، همه بخش‌ها از همین صفحه قابل مدیریت خواهند بود و چیزی از نام کاربری یا رمز روی سایت نمایش داده نمی‌شود.</p>
+          <div id="loginMsg" class="small" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <div id="adminPanel" class="admin">
+        <div class="grid">
+          <div class="card pad col-12">
+            <div class="section-title">
+              <h3>🏠 خانه</h3>
+              <span class="small">بنر اصلی، اسلایدر و متن صفحه</span>
+            </div>
+            <div class="split">
+              <div>
+                <label class="small">عنوان اصلی خانه</label>
+                <input id="homeTitleInput" placeholder="عنوان اصلی">
+              </div>
+              <div>
+                <label class="small">زیرعنوان خانه</label>
+                <input id="homeSubtitleInput" placeholder="زیرعنوان">
+              </div>
+            </div>
+            <div style="margin-top:10px">
+              <label class="small">بنر اصلی / تصویر پس‌زمینه خانه</label>
+              <input id="homeBannerInput" type="file" accept="image/*">
+            </div>
+            <div style="margin-top:10px">
+              <label class="small">متن خانه</label>
+              <textarea id="homeTextInput" placeholder="متن معرفی خانه"></textarea>
+            </div>
+            <div class="actions">
+              <button class="btn ok" onclick="saveHomeText()">ذخیره متن خانه</button>
+              <button class="btn secondary" onclick="removeHomeBanner()">حذف بنر اصلی</button>
+            </div>
+            <hr style="border-color:var(--border);margin:16px 0">
+            <div class="split">
+              <div class="dropzone">
+                <label class="small">افزودن چند تصویر اسلایدر</label>
+                <input id="sliderInput" type="file" accept="image/*" multiple>
+                <div class="actions">
+                  <button class="btn" onclick="addSlides()">افزودن به اسلایدر</button>
+                </div>
+              </div>
+              <div class="dropzone">
+                <label class="small">حذف تصاویر اسلایدر</label>
+                <div class="small">هر تصویر اسلایدر در بخش بالا دکمه حذف دارد.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card pad col-12">
+            <div class="section-title">
+              <h3>👥 تیم</h3>
+              <span class="small">عکس تیم و توضیحات</span>
+            </div>
+            <div class="split">
+              <div>
+                <label class="small">عنوان تیم</label>
+                <input id="teamTitleInput" placeholder="عنوان بخش تیم">
+              </div>
+              <div>
+                <label class="small">عکس تیم</label>
+                <input id="teamImageInput" type="file" accept="image/*">
+              </div>
+            </div>
+            <div style="margin-top:10px">
+              <label class="small">توضیحات تیم</label>
+              <textarea id="teamDescriptionInput" placeholder="متن توضیحات تیم"></textarea>
+            </div>
+            <div class="actions">
+              <button class="btn ok" onclick="saveTeamText()">ذخیره اطلاعات تیم</button>
+              <button class="btn secondary" onclick="removeTeamImage()">حذف عکس تیم</button>
+            </div>
+          </div>
+
+          <div class="card pad col-12">
+            <div class="section-title">
+              <h3>🏐 بازیکنان</h3>
+              <span class="small">افزودن، ویرایش، حذف، تعویض عکس</span>
+            </div>
+            <div class="form-grid">
+              <div>
+                <label class="small">نام بازیکن</label>
+                <input id="playerName" placeholder="نام بازیکن">
+              </div>
+              <div>
+                <label class="small">شماره</label>
+                <input id="playerNumber" placeholder="شماره پیراهن">
+              </div>
+              <div>
+                <label class="small">پست</label>
+                <input id="playerRole" placeholder="پاسور / دریافت کننده / ...">
+              </div>
+              <div>
+                <label class="small">عکس بازیکن</label>
+                <input id="playerImage" type="file" accept="image/*">
+              </div>
+              <div class="full">
+                <label class="small">توضیحات</label>
+                <textarea id="playerBio" placeholder="توضیحات بازیکن"></textarea>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn ok" onclick="addPlayer()">افزودن بازیکن</button>
+              <button class="btn secondary" onclick="resetPlayerForm()">پاک کردن فرم</button>
+            </div>
+          </div>
+
+          <div class="card pad col-12">
+            <div class="section-title">
+              <h3>🏆 مسابقات</h3>
+              <span class="small">ثبت نتیجه و پوستر مسابقه</span>
+            </div>
+            <div class="form-grid">
+              <div>
+                <label class="small">عنوان مسابقه</label>
+                <input id="matchTitle" placeholder="زرین تام - حریف">
+              </div>
+              <div>
+                <label class="small">تاریخ</label>
+                <input id="matchDate" placeholder="1405/04/15">
+              </div>
+              <div>
+                <label class="small">نتیجه</label>
+                <input id="matchResult" placeholder="3 - 1">
+              </div>
+              <div>
+                <label class="small">پوستر / عکس</label>
+                <input id="matchImage" type="file" accept="image/*">
+              </div>
+              <div class="full">
+                <label class="small">توضیحات</label>
+                <textarea id="matchNote" placeholder="توضیحات مسابقه"></textarea>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn ok" onclick="addMatch()">افزودن مسابقه</button>
+            </div>
+          </div>
+
+          <div class="card pad col-12">
+            <div class="section-title">
+              <h3>📰 اخبار</h3>
+              <span class="small">افزودن خبر و عکس خبر</span>
+            </div>
+            <div class="form-grid">
+              <div>
+                <label class="small">عنوان خبر</label>
+                <input id="newsTitle" placeholder="عنوان خبر">
+              </div>
+              <div>
+                <label class="small">تاریخ</label>
+                <input id="newsDate" placeholder="1405/04/15">
+              </div>
+              <div>
+                <label class="small">عکس خبر</label>
+                <input id="newsImage" type="file" accept="image/*">
+              </div>
+              <div></div>
+              <div class="full">
+                <label class="small">متن خبر</label>
+                <textarea id="newsBody" placeholder="متن خبر"></textarea>
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn ok" onclick="addNews()">افزودن خبر</button>
+            </div>
+          </div>
+
+          <div class="card pad col-12">
+            <div class="section-title">
+              <h3>🖼 گالری</h3>
+              <span class="small">آپلود نامحدود و حذف دسته‌ای</span>
+            </div>
+            <div class="split">
+              <div>
+                <label class="small">آپلود تصاویر گالری</label>
+                <input id="galleryInput" type="file" accept="image/*" multiple>
+              </div>
+              <div class="actions" style="align-items:end;justify-content:flex-start">
+                <button class="btn ok" onclick="addGallery()">افزودن به گالری</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card pad col-12">
+            <div class="section-title">
+              <h3>🎨 تنظیمات سایت</h3>
+              <span class="small">لوگو، پس‌زمینه و رنگ اصلی</span>
+            </div>
+            <div class="split">
+              <div class="dropzone">
+                <label class="small">تغییر لوگو</label>
+                <input id="logoInput" type="file" accept="image/*">
+                <div class="actions">
+                  <button class="btn ok" onclick="saveLogo()">ثبت لوگو</button>
+                  <button class="btn secondary" onclick="removeLogo()">حذف لوگو</button>
+                </div>
+              </div>
+              <div class="dropzone">
+                <label class="small">تغییر پس‌زمینه</label>
+                <input id="bgInput" type="file" accept="image/*">
+                <div class="actions">
+                  <button class="btn ok" onclick="saveBackground()">ثبت پس‌زمینه</button>
+                  <button class="btn secondary" onclick="removeBackground()">حذف پس‌زمینه</button>
+                </div>
+              </div>
+            </div>
+            <div class="split" style="margin-top:12px">
+              <div>
+                <label class="small">رنگ اصلی سایت</label>
+                <input id="accentInput" type="color" value="#d4af37">
+              </div>
+              <div class="actions" style="align-items:end">
+                <button class="btn ok" onclick="saveAccent()">ذخیره رنگ</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card pad col-12">
+            <div class="section-title">
+              <h3>💾 امکانات مدیریتی بیشتر</h3>
+              <span class="small">خروج، پشتیبان‌گیری، بازیابی و ذخیره خودکار</span>
+            </div>
+            <div class="actions">
+              <button class="btn secondary" onclick="exportBackup()">پشتیبان‌گیری</button>
+              <label class="btn secondary" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer">
+                بازیابی اطلاعات
+                <input id="importInput" type="file" accept="application/json" style="display:none" onchange="importBackup()">
+              </label>
+              <button class="btn danger" onclick="logout()">خروج از پنل</button>
+              <button class="btn secondary" onclick="resetAll()">ریست کامل سایت</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © 2026 باشگاه والیبال زرین تام
+    </div>
+  </main>
+
+  <div class="sticky-tools">
+    <button class="fab" onclick="scrollToId('homeSection')" title="بالا">↑</button>
+    <button class="fab" onclick="scrollToId('adminSection')" title="پنل">⚙</button>
+  </div>
+
+<script>
+const STORAGE_KEY = 'zarrinTomCMS_v2';
+const AUTH_USER = 'z.t';
+const AUTH_PASS = '123321';
+const defaultState = {
+  settings: { logo:'', background:'', accent:'#d4af37' },
+  home: {
+    title: 'به خانه قهرمانان زرین تام خوش آمدید',
+    subtitle: 'اینجا می‌توانی همه بخش‌های سایت را از پنل مدیر تغییر بدهی: اسلایدر، تیم، بازیکنان، مسابقات، اخبار، گالری، لوگو و پس‌زمینه.',
+    text: 'باشگاه والیبال زرین تام با رویکردی حرفه‌ای، برای نمایش تاریخچه، فعالیت‌ها و افتخارات تیم طراحی شده است.',
+    banner: '',
+    slides: []
+  },
+  team: {
+    title: 'کادر و هویت باشگاه',
+    description: 'این بخش برای معرفی باشگاه، تاریخچه، اهداف و توضیحات تیم استفاده می‌شود.',
+    image: ''
+  },
+  players: [],
+  matches: [],
+  news: [],
+  gallery: []
+};
+
+let state = loadState();
+let sliderIndex = 0;
+let sliderTimer = null;
+
+function uid(){ return 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return structuredClone(defaultState);
+    const parsed = JSON.parse(raw);
+    return deepMerge(structuredClone(defaultState), parsed);
+  }catch(e){
+    return structuredClone(defaultState);
+  }
+}
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  applyTheme();
+  renderAll();
+}
+function deepMerge(base, extra){
+  if(Array.isArray(base)) return Array.isArray(extra) ? extra : base;
+  if(base && typeof base === 'object'){
+    const out = {...base};
+    for(const k of Object.keys(extra || {})){
+      if(k in out) out[k] = deepMerge(out[k], extra[k]);
+      else out[k] = extra[k];
+    }
+    return out;
+  }
+  return extra !== undefined ? extra : base;
+}
+function setAccentVar(color){
+  document.documentElement.style.setProperty('--accent', color);
+  document.documentElement.style.setProperty('--accent2', color);
+}
+function applyTheme(){
+  const accent = state.settings.accent || '#d4af37';
+  setAccentVar(accent);
+  if(state.settings.background){
+    document.body.style.backgroundImage = `linear-gradient(180deg, rgba(7,10,17,.82), rgba(7,10,17,.92)), url('${state.settings.background}')`;
+  } else {
+    document.body.style.backgroundImage = '';
+  }
+  if(state.settings.logo){
+    logoPreview.src = state.settings.logo;
+    logoPreview.style.display = 'block';
+  } else {
+    logoPreview.style.display = 'none';
+  }
+}
+
+function scrollToId(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function toggleAdminEntry(){
+  scrollToId('adminSection');
+  document.getElementById('loginUser').focus();
+}
+
+function login(){
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const msg = document.getElementById('loginMsg');
+  if(u === AUTH_USER && p === AUTH_PASS){
+    sessionStorage.setItem('zarrinTomAuth', '1');
+    msg.innerHTML = '<span style="color:#86efac">ورود موفق بود.</span>';
+    showAdmin(true);
+  } else {
+    msg.innerHTML = '<span style="color:#fca5a5">نام کاربری یا رمز عبور اشتباه است.</span>';
+  }
+}
+function logout(){
+  sessionStorage.removeItem('zarrinTomAuth');
+  showAdmin(false);
+}
+function showAdmin(on){
+  document.getElementById('adminPanel').classList.toggle('active', on);
+  document.getElementById('authBox').style.display = on ? 'none' : 'grid';
+  document.getElementById('authState').textContent = on ? 'داخل پنل' : 'خارج از پنل';
+  document.getElementById('authState').className = on ? 'pill' : 'pill off';
+}
+
+function renderHome(){
+  homeTitle.textContent = state.home.title || '';
+  homeSubtitle.textContent = state.home.subtitle || '';
+  homeTextInput.value = state.home.text || '';
+  homeTitleInput.value = state.home.title || '';
+  homeSubtitleInput.value = state.home.subtitle || '';
+  if(state.home.banner){
+    homeHero.style.setProperty('--hero-bg', `url('${state.home.banner}')`);
+  } else {
+    homeHero.style.removeProperty('--hero-bg');
+  }
+}
+function renderTeam(){
+  teamTitle.textContent = state.team.title || '';
+  teamDescription.textContent = state.team.description || '';
+  teamTitleInput.value = state.team.title || '';
+  teamDescriptionInput.value = state.team.description || '';
+  if(state.team.image){
+    teamImage.src = state.team.image;
+    teamImage.style.display = 'block';
+  } else {
+    teamImage.style.display = 'none';
+    teamImage.removeAttribute('src');
+  }
+}
+function renderPlayers(){
+  countPlayers.textContent = state.players.length;
+  playersList.innerHTML = state.players.length ? state.players.map((p, idx) => `
+    <article class="card">
+      ${p.image ? `<img class="media" src="${p.image}" alt="${escapeHtml(p.name)}">` : `<div class="slider-empty" style="height:220px">عکس بازیکن</div>`}
+      <div class="content">
+        <span class="tag">#${escapeHtml(p.number || '-')} • ${escapeHtml(p.role || 'بازیکن')}</span>
+        <h4>${escapeHtml(p.name || 'بدون نام')}</h4>
+        <p>${escapeHtml(p.bio || '')}</p>
+        <div class="actions">
+          <button class="btn secondary" onclick="editPlayer('${p.id}')">ویرایش</button>
+          <button class="btn danger" onclick="deletePlayer('${p.id}')">حذف</button>
+          <button class="btn secondary" onclick="replacePlayerImage('${p.id}')">تعویض عکس</button>
+          <button class="btn secondary" onclick="removePlayerImage('${p.id}')">حذف عکس</button>
+        </div>
+      </div>
+    </article>
+  `).join('') : `<div class="card pad col-12"><div class="muted">هنوز بازیکنی ثبت نشده است.</div></div>`;
+}
+function renderMatches(){
+  matchesList.innerHTML = state.matches.length ? state.matches.map((m) => `
+    <article class="card">
+      ${m.image ? `<img class="media" src="${m.image}" alt="${escapeHtml(m.title)}">` : `<div class="slider-empty" style="height:220px">پوستر مسابقه</div>`}
+      <div class="content">
+        <span class="tag">${escapeHtml(m.date || '')} • ${escapeHtml(m.result || '')}</span>
+        <h4>${escapeHtml(m.title || 'مسابقه')}</h4>
+        <p>${escapeHtml(m.note || '')}</p>
+        <div class="actions">
+          <button class="btn secondary" onclick="editMatch('${m.id}')">ویرایش</button>
+          <button class="btn danger" onclick="deleteMatch('${m.id}')">حذف</button>
+          <button class="btn secondary" onclick="replaceMatchImage('${m.id}')">تعویض عکس</button>
+          <button class="btn secondary" onclick="removeMatchImage('${m.id}')">حذف عکس</button>
+        </div>
+      </div>
+    </article>
+  `).join('') : `<div class="card pad col-12"><div class="muted">هنوز مسابقه‌ای ثبت نشده است.</div></div>`;
+}
+function renderNews(){
+  countNews.textContent = state.news.length;
+  newsList.innerHTML = state.news.length ? state.news.map((n) => `
+    <article class="card">
+      ${n.image ? `<img class="media" src="${n.image}" alt="${escapeHtml(n.title)}">` : `<div class="slider-empty" style="height:220px">عکس خبر</div>`}
+      <div class="content">
+        <span class="tag">${escapeHtml(n.date || '')}</span>
+        <h4>${escapeHtml(n.title || 'خبر')}</h4>
+        <p>${escapeHtml(n.body || '')}</p>
+        <div class="actions">
+          <button class="btn secondary" onclick="editNews('${n.id}')">ویرایش</button>
+          <button class="btn danger" onclick="deleteNews('${n.id}')">حذف</button>
+          <button class="btn secondary" onclick="replaceNewsImage('${n.id}')">تعویض عکس</button>
+          <button class="btn secondary" onclick="removeNewsImage('${n.id}')">حذف عکس</button>
+        </div>
+      </div>
+    </article>
+  `).join('') : `<div class="card pad col-12"><div class="muted">هنوز خبری ثبت نشده است.</div></div>`;
+}
+function renderGallery(){
+  countPhotos.textContent = state.gallery.length;
+  galleryCount.textContent = `${state.gallery.length} تصویر`;
+  galleryList.innerHTML = state.gallery.length ? state.gallery.map((g) => `
+    <article class="card">
+      <div class="content" style="padding:12px">
+        <label style="display:flex;gap:10px;align-items:center;cursor:pointer">
+          <input type="checkbox" class="gallery-check" data-id="${g.id}" ${g.selected ? 'checked':''} style="width:18px;height:18px">
+          <span class="small">${escapeHtml(g.caption || 'تصویر گالری')}</span>
+        </label>
+      </div>
+      <img class="media" src="${g.image}" alt="gallery">
+      <div class="content">
+        <div class="actions">
+          <button class="btn danger" onclick="deleteGallery('${g.id}')">حذف</button>
+          <button class="btn secondary" onclick="editGalleryCaption('${g.id}')">ویرایش عنوان</button>
+        </div>
+      </div>
+    </article>
+  `).join('') : `<div class="card pad col-12"><div class="muted">هنوز تصویری در گالری ثبت نشده است.</div></div>`;
+
+  document.querySelectorAll('.gallery-check').forEach(cb=>{
+    cb.addEventListener('change', ()=>{
+      const item = state.gallery.find(x=>x.id===cb.dataset.id);
+      if(item) item.selected = cb.checked;
+      saveState();
+    });
+  });
+}
+function renderSlides(){
+  const slides = state.home.slides || [];
+  const view = document.getElementById('sliderView');
+  const dots = document.getElementById('sliderDots');
+  slideCounter.textContent = slides.length ? `${sliderIndex+1} / ${slides.length}` : '0 / 0';
+  dots.innerHTML = '';
+  if(!slides.length){
+    view.innerHTML = `<div class="slider-empty">فعلاً تصویری برای اسلایدر ثبت نشده است</div>`;
+    return;
+  }
+  if(sliderIndex >= slides.length) sliderIndex = 0;
+  const s = slides[sliderIndex];
+  view.innerHTML = `
+    <img src="${s.image}" alt="slider">
+    <div style="position:absolute;inset:auto 0 0 0;padding:14px 16px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.7));">
+      <div class="small">${escapeHtml(s.caption || 'اسلاید')}</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
+        <button class="btn secondary" onclick="prevSlide()">قبلی</button>
+        <button class="btn secondary" onclick="nextSlide()">بعدی</button>
+        <button class="btn secondary" onclick="deleteSlide('${s.id}')">حذف همین تصویر</button>
+      </div>
+    </div>
+  `;
+  slides.forEach((_,i)=>{
+    const d = document.createElement('span');
+    d.className = 'dot' + (i===sliderIndex ? ' active' : '');
+    d.onclick = ()=>{sliderIndex=i; renderSlides(); restartSlider();};
+    dots.appendChild(d);
+  });
+}
+function restartSlider(){
+  if(sliderTimer) clearInterval(sliderTimer);
+  sliderTimer = setInterval(()=>{
+    if(state.home.slides && state.home.slides.length){
+      sliderIndex = (sliderIndex + 1) % state.home.slides.length;
+      renderSlides();
+    }
+  }, 4500);
+}
+function renderAll(){
+  applyTheme();
+  renderHome();
+  renderTeam();
+  renderPlayers();
+  renderMatches();
+  renderNews();
+  renderGallery();
+  renderSlides();
+  document.getElementById('homeTextInput').value = state.home.text || '';
+  document.getElementById('accentInput').value = state.settings.accent || '#d4af37';
+}
+function escapeHtml(str){
+  return String(str ?? '').replace(/[&<>"']/g, m => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[m]));
+}
+
+function readFileAsDataURL(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = ()=>resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function addSlides(){
+  const files = [...document.getElementById('sliderInput').files];
+  if(!files.length) return alert('یک یا چند تصویر برای اسلایدر انتخاب کن.');
+  for(const file of files){
+    const data = await readFileAsDataURL(file);
+    state.home.slides.push({ id: uid(), image: data, caption: 'اسلاید جدید' });
+  }
+  document.getElementById('sliderInput').value = '';
+  saveState();
+}
+
+function deleteSlide(id){
+  state.home.slides = state.home.slides.filter(s => s.id !== id);
+  saveState();
+}
+
+function prevSlide(){
+  if(!state.home.slides.length) return;
+  sliderIndex = (sliderIndex - 1 + state.home.slides.length) % state.home.slides.length;
+  renderSlides();
+  restartSlider();
+}
+function nextSlide(){
+  if(!state.home.slides.length) return;
+  sliderIndex = (sliderIndex + 1) % state.home.slides.length;
+  renderSlides();
+  restartSlider();
+}
+
+async function saveHomeText(){
+  state.home.title = document.getElementById('homeTitleInput').value.trim();
+  state.home.subtitle = document.getElementById('homeSubtitleInput').value.trim();
+  state.home.text = document.getElementById('homeTextInput').value.trim();
+  const file = document.getElementById('homeBannerInput').files[0];
+  if(file){
+    state.home.banner = await readFileAsDataURL(file);
+    document.getElementById('homeBannerInput').value = '';
+  }
+  saveState();
+}
+function removeHomeBanner(){ state.home.banner=''; saveState(); }
+
+async function saveTeamText(){
+  state.team.title = document.getElementById('teamTitleInput').value.trim();
+  state.team.description = document.getElementById('teamDescriptionInput').value.trim();
+  const file = document.getElementById('teamImageInput').files[0];
+  if(file){
+    state.team.image = await readFileAsDataURL(file);
+    document.getElementById('teamImageInput').value = '';
+  }
+  saveState();
+}
+function removeTeamImage(){ state.team.image=''; saveState(); }
+
+async function addPlayer(){
+  const name = document.getElementById('playerName').value.trim();
+  if(!name) return alert('نام بازیکن را وارد کن.');
+  const imgFile = document.getElementById('playerImage').files[0];
+  const image = imgFile ? await readFileAsDataURL(imgFile) : '';
+  state.players.unshift({
+    id: uid(),
+    name,
+    number: document.getElementById('playerNumber').value.trim(),
+    role: document.getElementById('playerRole').value.trim(),
+    bio: document.getElementById('playerBio').value.trim(),
+    image
+  });
+  resetPlayerForm();
+  saveState();
+}
+function resetPlayerForm(){
+  document.getElementById('playerName').value='';
+  document.getElementById('playerNumber').value='';
+  document.getElementById('playerRole').value='';
+  document.getElementById('playerBio').value='';
+  document.getElementById('playerImage').value='';
+}
+function editPlayer(id){
+  const p = state.players.find(x=>x.id===id);
+  if(!p) return;
+  const name = prompt('نام بازیکن:', p.name); if(name===null) return;
+  const number = prompt('شماره:', p.number || ''); if(number===null) return;
+  const role = prompt('پست:', p.role || ''); if(role===null) return;
+  const bio = prompt('توضیحات:', p.bio || ''); if(bio===null) return;
+  p.name = name.trim(); p.number = number.trim(); p.role = role.trim(); p.bio = bio.trim();
+  saveState();
+}
+async function replacePlayerImage(id){
+  const p = state.players.find(x=>x.id===id); if(!p) return;
+  const inp = document.createElement('input'); inp.type='file'; inp.accept='image/*';
+  inp.onchange = async ()=>{ if(inp.files[0]){ p.image = await readFileAsDataURL(inp.files[0]); saveState(); } };
+  inp.click();
+}
+function removePlayerImage(id){
+  const p = state.players.find(x=>x.id===id); if(!p) return;
+  p.image = '';
+  saveState();
+}
+function deletePlayer(id){
+  if(confirm('بازیکن حذف شود؟')){ state.players = state.players.filter(x=>x.id!==id); saveState(); }
+}
+
+async function addMatch(){
+  const title = document.getElementById('matchTitle').value.trim();
+  if(!title) return alert('عنوان مسابقه را وارد کن.');
+  const imgFile = document.getElementById('matchImage').files[0];
+  const image = imgFile ? await readFileAsDataURL(imgFile) : '';
+  state.matches.unshift({
+    id: uid(),
+    title,
+    date: document.getElementById('matchDate').value.trim(),
+    result: document.getElementById('matchResult').value.trim(),
+    note: document.getElementById('matchNote').value.trim(),
+    image
+  });
+  ['matchTitle','matchDate','matchResult','matchNote','matchImage'].forEach(id=>document.getElementById(id).value='');
+  saveState();
+}
+function editMatch(id){
+  const m = state.matches.find(x=>x.id===id); if(!m) return;
+  const title = prompt('عنوان مسابقه:', m.title); if(title===null) return;
+  const date = prompt('تاریخ:', m.date || ''); if(date===null) return;
+  const result = prompt('نتیجه:', m.result || ''); if(result===null) return;
+  const note = prompt('توضیحات:', m.note || ''); if(note===null) return;
+  m.title = title.trim(); m.date = date.trim(); m.result = result.trim(); m.note = note.trim();
+  saveState();
+}
+async function replaceMatchImage(id){
+  const m = state.matches.find(x=>x.id===id); if(!m) return;
+  const inp = document.createElement('input'); inp.type='file'; inp.accept='image/*';
+  inp.onchange = async ()=>{ if(inp.files[0]){ m.image = await readFileAsDataURL(inp.files[0]); saveState(); } };
+  inp.click();
+}
+function removeMatchImage(id){
+  const m = state.matches.find(x=>x.id===id); if(!m) return;
+  m.image = '';
+  saveState();
+}
+function deleteMatch(id){
+  if(confirm('مسابقه حذف شود؟')){ state.matches = state.matches.filter(x=>x.id!==id); saveState(); }
+}
+
+async function addNews(){
+  const title = document.getElementById('newsTitle').value.trim();
+  const body = document.getElementById('newsBody').value.trim();
+  if(!title) return alert('عنوان خبر را وارد کن.');
+  const imgFile = document.getElementById('newsImage').files[0];
+  const image = imgFile ? await readFileAsDataURL(imgFile) : '';
+  state.news.unshift({
+    id: uid(),
+    title,
+    body,
+    date: document.getElementById('newsDate').value.trim(),
+    image
+  });
+  ['newsTitle','newsDate','newsBody','newsImage'].forEach(id=>document.getElementById(id).value='');
+  saveState();
+}
+function editNews(id){
+  const n = state.news.find(x=>x.id===id); if(!n) return;
+  const title = prompt('عنوان خبر:', n.title); if(title===null) return;
+  const date = prompt('تاریخ:', n.date || ''); if(date===null) return;
+  const body = prompt('متن خبر:', n.body || ''); if(body===null) return;
+  n.title = title.trim(); n.date = date.trim(); n.body = body.trim();
+  saveState();
+}
+async function replaceNewsImage(id){
+  const n = state.news.find(x=>x.id===id); if(!n) return;
+  const inp = document.createElement('input'); inp.type='file'; inp.accept='image/*';
+  inp.onchange = async ()=>{ if(inp.files[0]){ n.image = await readFileAsDataURL(inp.files[0]); saveState(); } };
+  inp.click();
+}
+function removeNewsImage(id){
+  const n = state.news.find(x=>x.id===id); if(!n) return;
+  n.image = '';
+  saveState();
+}
+function deleteNews(id){
+  if(confirm('خبر حذف شود؟')){ state.news = state.news.filter(x=>x.id!==id); saveState(); }
+}
+
+async function addGallery(){
+  const files = [...document.getElementById('galleryInput').files];
+  if(!files.length) return alert('یک یا چند تصویر برای گالری انتخاب کن.');
+  for(const file of files){
+    const image = await readFileAsDataURL(file);
+    state.gallery.unshift({ id: uid(), image, caption:'تصویر جدید', selected:false });
+  }
+  document.getElementById('galleryInput').value = '';
+  saveState();
+}
+function deleteGallery(id){
+  if(confirm('این تصویر حذف شود؟')){ state.gallery = state.gallery.filter(x=>x.id!==id); saveState(); }
+}
+function editGalleryCaption(id){
+  const g = state.gallery.find(x=>x.id===id); if(!g) return;
+  const c = prompt('عنوان تصویر:', g.caption || '');
+  if(c===null) return;
+  g.caption = c.trim();
+  saveState();
+}
+function selectAllGallery(on){
+  state.gallery.forEach(g=>g.selected = on);
+  saveState();
+}
+function deleteSelectedGallery(){
+  const selected = state.gallery.filter(g=>g.selected).length;
+  if(!selected) return alert('هیچ تصویری انتخاب نشده است.');
+  if(confirm(`حذف ${selected} تصویر انتخاب‌شده؟`)){
+    state.gallery = state.gallery.filter(g=>!g.selected);
+    saveState();
+  }
+}
+
+async function saveLogo(){
+  const file = document.getElementById('logoInput').files[0];
+  if(!file) return alert('فایل لوگو را انتخاب کن.');
+  state.settings.logo = await readFileAsDataURL(file);
+  document.getElementById('logoInput').value = '';
+  saveState();
+}
+function removeLogo(){ state.settings.logo=''; saveState(); }
+async function saveBackground(){
+  const file = document.getElementById('bgInput').files[0];
+  if(!file) return alert('فایل پس‌زمینه را انتخاب کن.');
+  state.settings.background = await readFileAsDataURL(file);
+  document.getElementById('bgInput').value = '';
+  saveState();
+}
+function removeBackground(){ state.settings.background=''; saveState(); }
+function saveAccent(){
+  state.settings.accent = document.getElementById('accentInput').value || '#d4af37';
+  saveState();
+}
+
+function exportBackup(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'zarrin-tom-backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function importBackup(){
+  const file = document.getElementById('importInput').files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const data = JSON.parse(reader.result);
+      state = deepMerge(structuredClone(defaultState), data);
+      saveState();
+      alert('بازیابی انجام شد.');
+    }catch(e){
+      alert('فایل پشتیبان معتبر نیست.');
+    }
+  };
+  reader.readAsText(file);
+}
+function resetAll(){
+  if(confirm('همه اطلاعات پاک شود؟ این کار قابل برگشت نیست.')){
+    localStorage.removeItem(STORAGE_KEY);
+    state = structuredClone(defaultState);
+    sliderIndex = 0;
+    saveState();
+    logout();
+  }
+}
+
+document.addEventListener('change', (e)=>{
+  if(e.target.classList.contains('gallery-check')){
+    const item = state.gallery.find(x=>x.id===e.target.dataset.id);
+    if(item){ item.selected = e.target.checked; saveState(); }
+  }
+});
+
+function initFields(){
+  homeTitleInput.value = state.home.title || '';
+  homeSubtitleInput.value = state.home.subtitle || '';
+  homeTextInput.value = state.home.text || '';
+  teamTitleInput.value = state.team.title || '';
+  teamDescriptionInput.value = state.team.description || '';
+  accentInput.value = state.settings.accent || '#d4af37';
+}
+
+initFields();
+showAdmin(sessionStorage.getItem('zarrinTomAuth') === '1');
+renderAll();
+restartSlider();
+</script>
+</body>
+</html>
